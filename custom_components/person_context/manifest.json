@@ -1,0 +1,11 @@
+{
+  "domain": "person_context",
+  "name": "Person Context",
+  "version": "0.2.0",
+  "documentation": "https://github.com/wolfgangbures/HA_Persons",
+  "codeowners": [],
+  "config_flow": true,
+  "single_config_entry": true,
+  "integration_type": "helper",
+  "iot_class": "calculated"
+}

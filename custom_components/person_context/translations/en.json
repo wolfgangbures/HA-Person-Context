@@ -1,0 +1,107 @@
+{
+  "config": {
+    "step": {
+      "home": {
+        "title": "Home defaults",
+        "description": "One Home contains all person profiles. Durations are in minutes. Each person can override these defaults. Not leaving cancels Preparing to Leave after the specified time; a zero smart-wake period disables alarm-based waking.",
+        "data": {
+          "nap_length": "Maximum alarm interval for a nap (minutes)",
+          "smart_wake_period": "Smart-wake window before alarm (minutes)",
+          "home_wifi_name": "Home Wi-Fi name (exact SSID)",
+          "awake_home_delay": "Awake to Home delay (minutes)",
+          "not_leaving": "Not leaving timeout (minutes)"
+        }
+      },
+      "persons": {
+        "title": "People in Home",
+        "description": "Add at least one profile. Finish saves the whole Home; cancelling leaves the existing configuration unchanged.",
+        "menu_options": {
+          "add_person": "Add a person",
+          "edit_person": "Edit a person",
+          "remove_person": "Remove a person",
+          "finish": "Finish and save Home"
+        }
+      },
+      "add_person": {
+        "title": "Add person",
+        "description": "Select an HA person or name a manual profile. Optional lifecycle values override Home defaults; leave them unset to inherit. All durations except presence off delay are in minutes.",
+        "data": {
+          "person": "Home Assistant person",
+          "name": "Profile name",
+          "include_in_household": "Include in household summary",
+          "initial_state": "Numeric state helper for one-time initialization",
+          "legacy_person_id": "Legacy event ID (disable old publisher first)",
+          "phone_presence": "Phone presence binary sensor",
+          "phone_ping": "Phone ping binary sensor",
+          "phone_tracker": "Phone device tracker",
+          "phone_call_state": "Phone call-state sensor",
+          "wifi_sensor": "Phone Wi-Fi SSID sensor",
+          "presence_off_delay": "Presence off delay (seconds)",
+          "driving_sensor": "Driving / Android Auto binary sensor",
+          "sleep_tracking": "Sleep as Android tracking event",
+          "smart_wake": "Sleep as Android smart-wake event",
+          "sleep_phase": "Sleep as Android phase event",
+          "next_alarm": "Next alarm timestamp sensor",
+          "nearby_zone": "Nearby zone (exact person state)",
+          "sleep_location": "Default sleeping location",
+          "sleep_room": "Optional sleeping-location source entity",
+          "nap_length": "Nap length override (minutes)",
+          "smart_wake_period": "Smart-wake period override (minutes)",
+          "home_wifi_name": "Home Wi-Fi name override (exact SSID)",
+          "awake_home_delay": "Awake to Home delay override (minutes)",
+          "not_leaving": "Not leaving timeout override (minutes)"
+        }
+      },
+      "person": {
+        "title": "Edit person",
+        "description": "The profile ID stays stable when its name or source changes. Remove an optional override to inherit Home defaults.",
+        "data": {
+          "person": "Home Assistant person",
+          "name": "Profile name",
+          "include_in_household": "Include in household summary",
+          "initial_state": "Numeric state helper for one-time initialization",
+          "legacy_person_id": "Legacy event ID (disable old publisher first)",
+          "phone_presence": "Phone presence binary sensor",
+          "phone_ping": "Phone ping binary sensor",
+          "phone_tracker": "Phone device tracker",
+          "phone_call_state": "Phone call-state sensor",
+          "wifi_sensor": "Phone Wi-Fi SSID sensor",
+          "presence_off_delay": "Presence off delay (seconds)",
+          "driving_sensor": "Driving / Android Auto binary sensor",
+          "sleep_tracking": "Sleep as Android tracking event",
+          "smart_wake": "Sleep as Android smart-wake event",
+          "sleep_phase": "Sleep as Android phase event",
+          "next_alarm": "Next alarm timestamp sensor",
+          "nearby_zone": "Nearby zone (exact person state)",
+          "sleep_location": "Default sleeping location",
+          "sleep_room": "Optional sleeping-location source entity",
+          "nap_length": "Nap length override (minutes)",
+          "smart_wake_period": "Smart-wake period override (minutes)",
+          "home_wifi_name": "Home Wi-Fi name override (exact SSID)",
+          "awake_home_delay": "Awake to Home delay override (minutes)",
+          "not_leaving": "Not leaving timeout override (minutes)"
+        }
+      },
+      "edit_person": {
+        "title": "Choose person to edit",
+        "data": {"profile": "Person"}
+      },
+      "remove_person": {
+        "title": "Choose person to remove",
+        "description": "Removal is applied only when you finish saving Home. It deletes this profile's saved state and entities.",
+        "data": {"profile": "Person"}
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Home is already configured. Use Reconfigure to manage its people and settings.",
+      "already_configured": "Home is already configured.",
+      "no_persons": "No profiles are available."
+    },
+    "error": {
+      "person_missing": "The selected HA person does not exist.",
+      "manual_name": "Select a person or enter a profile name with letters or numbers.",
+      "duplicate_person": "This person, profile, or legacy event ID is already in Home.",
+      "persons_required": "Add at least one person before saving Home."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+set_state:
+  name: Set person state
+  description: Request a validated transition using exactly one of person or profile.
+  fields:
+    person:
+      name: Person
+      selector:
+        entity:
+          domain: person
+    profile:
+      name: Profile
+      selector:
+        text:
+    state:
+      name: State
+      required: true
+      selector:
+        select:
+          options:
+            - driving
+            - away
+            - home
+            - preparing_sleep
+            - sleeping
+            - waking
+            - awake
+            - arriving
+            - preparing_leave
+    reason:
+      name: Reason
+      selector:
+        text:
+    force:
+      name: Force
+      description: Bypass transition validation, but not a linked profile's ownership.
+      default: false
+      selector:
+        boolean:
+set_sleep_location:
+  name: Set sleeping location
+  description: Set a saved sleeping location using exactly one of person or profile. Omit location to return to the configured source or default.
+  fields:
+    person:
+      name: Person
+      selector:
+        entity:
+          domain: person
+    profile:
+      name: Profile
+      selector:
+        text:
+    location:
+      name: Sleeping location
+      selector:
+        text:
+attach:
+  name: Attach manual profile to person
+  description: Mirror a loaded person's state for a manual profile.
+  fields:
+    profile:
+      name: Manual profile
+      required: true
+      selector:
+        text:
+    attached_to:
+      name: Person profile identifier
+      required: true
+      selector:
+        text:
+detach:
+  name: Detach manual profile
+  description: Stop following a person and retain the current state.
+  fields:
+    profile:
+      name: Manual profile
+      required: true
+      selector:
+        text:
