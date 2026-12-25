@@ -303,5 +303,4 @@ controller and does not implement AI tracking, room inference, cross-site MQTT,
 music/volume protection, or phone high-accuracy commands. The optional
 `high_accuracy_recommended` attribute is read-only.
 
-The documentation URL in the manifest identifies the intended project; a remote
-repository has not yet been configured for this local directory.
+The project repository is https://github.com/wolfgangbures/HA-Person-Context.

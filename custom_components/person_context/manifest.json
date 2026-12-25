@@ -2,7 +2,7 @@
   "domain": "person_context",
   "name": "Person Context",
   "version": "0.2.0",
-  "documentation": "https://github.com/wolfgangbures/HA_Persons",
+  "documentation": "https://github.com/wolfgangbures/HA-Person-Context",
   "codeowners": [],
   "config_flow": true,
   "single_config_entry": true,
