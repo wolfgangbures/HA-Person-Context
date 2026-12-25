@@ -1,7 +1,7 @@
 {
   "domain": "person_context",
   "name": "Person Context",
-  "version": "0.1.0b1",
+  "version": "0.1.0b2",
   "documentation": "https://github.com/wolfgangbures/HA-Person-Context",
   "issue_tracker": "https://github.com/wolfgangbures/HA-Person-Context/issues",
   "codeowners": [],

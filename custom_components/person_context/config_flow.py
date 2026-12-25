@@ -22,20 +22,29 @@ def _entity(domain):
     return selector.EntitySelector(selector.EntitySelectorConfig(domain=domain))
 
 
+class DurationSelector(selector.NumberSelector):
+    """Provide a serializable duration field with finite-value validation."""
+
+    def __init__(self):
+        super().__init__(selector.NumberSelectorConfig(
+            min=0, max=10080, step="any", mode=selector.NumberSelectorMode.BOX,
+        ))
+
+    def __call__(self, value):
+        value = super().__call__(value)
+        if not math.isfinite(value):
+            raise vol.Invalid("Duration must be between zero and 10080 minutes")
+        return value
+
+
 def _settings(defaults=False):
     fields = {}
     for key in (CONF_NAP_LENGTH, CONF_SMART_WAKE, CONF_AWAKE_DELAY, CONF_NOT_LEAVING):
         marker = vol.Required(key, default=DEFAULTS[key]) if defaults else vol.Optional(key)
-        fields[marker] = vol.All(vol.Coerce(float), _duration)
+        fields[marker] = DurationSelector()
     marker = vol.Optional(CONF_HOME_SSID, default="") if defaults else vol.Optional(CONF_HOME_SSID)
     fields[marker] = str
     return fields
-
-
-def _duration(value):
-    if not math.isfinite(value) or not 0 <= value <= 10080:
-        raise vol.Invalid("Duration must be between zero and 10080 minutes")
-    return value
 
 
 HOME_SCHEMA = vol.Schema(_settings(defaults=True))

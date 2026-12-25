@@ -382,12 +382,27 @@ def test_phone_call_events_ignore_restores_and_unknown_transitions(context):
     assert [data["active"] for data in calls] == [True, True, False]
 
 
-@pytest.mark.parametrize("value", [-1, float("nan"), float("inf"), 10081])
+@pytest.mark.parametrize("value", [-1, float("nan"), float("inf"), float("-inf"), 10081])
 def test_durations_reject_invalid_values(value):
     with pytest.raises(vol.Invalid):
         HOME_SCHEMA({CONF_NAP_LENGTH: value})
     with pytest.raises(vol.Invalid):
         PERSON_SCHEMA({CONF_AWAKE_DELAY: value})
+
+
+@pytest.mark.parametrize("value", [0, 0.5, 10080])
+def test_durations_accept_valid_values(value):
+    assert HOME_SCHEMA({CONF_NAP_LENGTH: value})[CONF_NAP_LENGTH] == value
+    assert PERSON_SCHEMA({CONF_AWAKE_DELAY: value})[CONF_AWAKE_DELAY] == value
+
+
+def test_config_forms_serialize_for_home_assistant():
+    import probatio
+    from homeassistant.helpers import config_validation as cv
+
+    for schema in (HOME_SCHEMA, PERSON_SCHEMA):
+        fields = probatio.to_field_list(schema, custom_serializer=cv.custom_serializer)
+        assert {field["name"] for field in fields} == {str(key) for key in schema.schema}
 
 
 def test_form_translations_match_actual_fields():
@@ -448,6 +463,30 @@ async def create_home(hass):
     assert result["type"] == "create_entry"
     await hass.async_block_till_done()
     return result["result"]
+
+
+@pytest.mark.asyncio
+async def test_setup_forms_serialize_at_each_step(ha):
+    import probatio
+    from homeassistant.helpers import config_validation as cv
+    from homeassistant.setup import async_setup_component
+
+    def serialize(result):
+        assert result["type"] == "form"
+        json.dumps(probatio.to_field_list(result["data_schema"], custom_serializer=cv.custom_serializer))
+
+    assert await async_setup_component(ha, DOMAIN, {})
+    home = await ha.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    serialize(home)
+    flow_id = home["flow_id"]
+    await ha.config_entries.flow.async_configure(flow_id, {CONF_NAP_LENGTH: 0.5})
+    person = await ha.config_entries.flow.async_configure(flow_id, {"next_step_id": "add_person"})
+    serialize(person)
+    await ha.config_entries.flow.async_configure(flow_id, {CONF_PERSON: "person.alex"})
+    selection = await ha.config_entries.flow.async_configure(flow_id, {"next_step_id": "edit_person"})
+    serialize(selection)
+    edit = await ha.config_entries.flow.async_configure(flow_id, {CONF_PROFILE: "person.alex"})
+    serialize(edit)
 
 
 @pytest.mark.asyncio

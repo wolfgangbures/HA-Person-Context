@@ -15,7 +15,7 @@ Existing household automations remain responsible for their actions.
 
 ## Configure a test installation
 
-The `v0.1.0b1` version is a beta intended for testing, not production use.
+The 0.1 beta is intended for testing, not production use.
 For a test installation, add `https://github.com/wolfgangbures/HA-Person-Context`
 as a custom integration repository in HACS and download **Person Context**.
 Alternatively, copy `custom_components/person_context` into the test
