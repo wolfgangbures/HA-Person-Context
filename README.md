@@ -15,9 +15,13 @@ Existing household automations remain responsible for their actions.
 
 ## Configure a test installation
 
-Copy `custom_components/person_context` into the test installation's
-`config/custom_components/person_context`, restart, and add **Person Context** in
-Settings > Devices & services:
+For a test installation, add `https://github.com/wolfgangbures/HA-Person-Context`
+as a custom integration repository in HACS and download **Person Context**.
+Alternatively, copy `custom_components/person_context` into the test
+installation's `config/custom_components/person_context`.
+
+Restart Home Assistant and add **Person Context** in Settings > Devices &
+services:
 
 1. Configure the Home defaults below.
 2. Use **Add a person** for each HA person or named manual profile.
